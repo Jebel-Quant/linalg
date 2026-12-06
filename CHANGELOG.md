@@ -5,6 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com),
 and entries are generated from [Conventional Commits](https://www.conventionalcommits.org).
 
+## [1.1.4] - 2026-12-06
+
+### Bug Fixes
+- Exempt scipy from license compliance scan (#221)
+
+### Performance
+- Gather restricted Gram factor with np.take (#218) (#223)
+
+### Maintenance
+- Update rhiza to v1.11.1 (#207)
+- Chore(deps)(deps): bump the github-actions group with 5 updates (#209)
+- Chore(deps-dev)(deps-dev): bump the python-dependencies group with 2 updates (#210)
+- Chore(deps)(deps): bump the github-actions group with 7 updates (#211)
+- Chore(deps-dev)(deps-dev): bump hypothesis (#212)
+- Update rhiza to v1.13.0 (#214)
+- Chore(deps)(deps): bump step-security/harden-runner (#213)
+- Update rhiza to v1.14.0 (#215)
+- Update rhiza to v1.14.1 (#216)
+- Update rhiza to v1.14.2 (#217)
+- Update rhiza to v1.14.3 (#219)
+- Update rhiza to v1.15.0 (#220)
+- Update rhiza to v1.15.1 (#222)
+
 ## [1.1.3] - 2026-11-04
 
 ### Maintenance
