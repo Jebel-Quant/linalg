@@ -118,15 +118,21 @@ class GramOperator(SymmetricOperator):
         return product + self._ridge * x if self._ridge else product
 
     def restricted(self, free: object) -> GramOperator:
-        """Return ``GramOperator(M[:, free], ridge)``: the free block, pre-sliced."""
+        """Return ``GramOperator(M[:, free], ridge)``: the free block, pre-sliced.
+
+        The columns are gathered with :func:`numpy.take`, which writes straight
+        into a C-contiguous array. ``M[:, free]`` would return an F-ordered
+        copy, and making that C-contiguous would copy the factor a second time.
+        """
         free = as_index(free)
-        return GramOperator(np.ascontiguousarray(self._m[:, free]), ridge=self._ridge)
+        return GramOperator(np.take(self._m, free, axis=1), ridge=self._ridge)
 
     def block_matvec(self, rows: object, cols: object, v: Vector | Matrix) -> Vector | Matrix:
         """Return ``A[rows, cols] @ v = M[:, rows].T @ (M[:, cols] @ v)`` plus the ridge overlap."""
         rows = as_index(rows)
         cols = as_index(cols)
-        product: Vector | Matrix = self._m[:, rows].T @ (self._m[:, cols] @ v)
+        # np.take gathers columns into a C-contiguous block, faster than M[:, idx].
+        product: Vector | Matrix = np.take(self._m, rows, axis=1).T @ (np.take(self._m, cols, axis=1) @ v)
         if not self._ridge:
             return product
         # ridge * I couples only positions where a row index equals a column index.

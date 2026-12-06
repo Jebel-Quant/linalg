@@ -178,3 +178,24 @@ def test_regularized_rejects_non_matrix_root() -> None:
     """A non-2D target root is rejected by the regularised constructor."""
     with pytest.raises(NotAMatrixError):
         GramOperator.regularized(np.ones((4, 3)), 0.5, np.ones(3))
+
+
+# --- restricted ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize("free", [np.array([4, 0, 7, 2]), np.arange(9), np.array([], dtype=int)])
+def test_gram_restricted_factor_is_contiguous_gather(free: np.ndarray) -> None:
+    """The restricted factor equals ``M[:, free]`` and is C-contiguous (no double copy)."""
+    rng = np.random.default_rng(41)
+    m = rng.standard_normal((6, 9))
+    sub = GramOperator(m, ridge=0.25).restricted(free)
+    assert np.array_equal(sub._m, m[:, free])
+    assert sub._m.flags.c_contiguous
+    assert sub._ridge == 0.25
+
+
+def test_gram_restricted_rejects_boolean_mask() -> None:
+    """Index sets are integer positions; a boolean mask is rejected, not silently misread."""
+    op = GramOperator(np.ones((3, 4)))
+    with pytest.raises(ValueError, match="1-D"):
+        op.restricted(np.array([True, False, True, False]))
