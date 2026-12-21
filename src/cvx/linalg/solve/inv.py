@@ -66,7 +66,7 @@ def inv(
     if mask.any():
         _check_and_warn_condition(submatrix, cond_threshold)
         try:
-            sub_inv = np.linalg.inv(submatrix)
+            sub_inv = np.linalg.solve(submatrix, np.eye(submatrix.shape[0]))
         except np.linalg.LinAlgError as exc:
             raise SingularMatrixError(str(exc)) from exc
 
