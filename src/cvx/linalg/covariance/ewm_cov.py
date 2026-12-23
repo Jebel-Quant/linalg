@@ -1,12 +1,13 @@
 """Exponentially weighted covariance matrix computation.
 
-This module requires the optional ``polars`` dependency. Install it with
-``pip install cvx-linalg[ewm]``.
+``ewm_covariance`` requires the optional ``polars`` dependency. Install it with
+``pip install cvx-linalg[ewm]``. The module itself imports without it.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable, Hashable
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -14,14 +15,8 @@ from ..core.exceptions import NegativeWarmupError as NegativeWarmupError
 from ..core.exceptions import NonIntegerWarmupError
 from ..core.types import Matrix
 
-try:
+if TYPE_CHECKING:
     import polars as pl
-except ImportError as exc:  # pragma: no cover
-    _msg = (
-        "polars is required for cvx.linalg.covariance.ewm_cov; "
-        "install it with `pip install cvx-linalg[ewm]` or `pip install polars`."
-    )
-    raise ImportError(_msg) from exc
 
 
 def _validate_warmup(warmup: int) -> None:
@@ -37,7 +32,19 @@ def _pairwise_cov_exprs(assets: list[str], ewm: Callable[[pl.Expr], pl.Expr]) ->
 
     Uses ``Cov(X, Y) = EWM(X*Y) - EWM(X)*EWM(Y)`` over the pair's common
     non-null observations, masking each mean to where the *other* asset is present.
+
+    Raises:
+        ImportError: If the optional ``polars`` dependency is not installed.
     """
+    try:
+        import polars as pl
+    except ImportError as exc:
+        _msg = (
+            "polars is required for cvx.linalg.covariance.ewm_cov; "
+            "install it with `pip install cvx-linalg[ewm]` or `pip install polars`."
+        )
+        raise ImportError(_msg) from exc
+
     return [
         (
             ewm(pl.col(a) * pl.col(b))
@@ -93,6 +100,7 @@ def ewm_covariance(
     Raises:
         NonIntegerWarmupError: If *warmup* is not an integer (booleans included).
         NegativeWarmupError: If *warmup* is negative.
+        ImportError: If the optional ``polars`` dependency is not installed.
 
     """
     _validate_warmup(warmup)

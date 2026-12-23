@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import numpy as np
 import polars as pl
 import pytest
@@ -216,3 +218,13 @@ def test_ewm_covariance_zero_warmup_covers_every_date(returns: pl.DataFrame) -> 
     """With warmup=0 every input date gets a covariance matrix."""
     res = ewm_covariance(returns, ["A", "B"], "date", window=10, warmup=0)
     assert set(res.keys()) == set(returns["date"].to_list())
+
+
+def test_missing_polars_raises_a_helpful_import_error(
+    returns: pl.DataFrame,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without polars, calling ewm_covariance names the extra that provides it."""
+    monkeypatch.setitem(sys.modules, "polars", None)
+    with pytest.raises(ImportError, match=r"pip install cvx-linalg\[ewm\]"):
+        ewm_covariance(returns, ["A", "B"], "date")
