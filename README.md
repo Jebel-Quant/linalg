@@ -1,7 +1,7 @@
 # cvx-linalg
 
 [![PyPI version](https://badge.fury.io/py/cvx-linalg.svg)](https://badge.fury.io/py/cvx-linalg)
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/cvx-linalg/)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://pypi.org/project/cvx-linalg/)
 [![Downloads](https://static.pepy.tech/personalized-badge/cvx-linalg?period=month&units=international_system&left_color=black&right_color=orange&left_text=PyPI%20downloads%20per%20month)](https://pepy.tech/project/cvx-linalg)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Jebel-Quant/linalg/blob/main/LICENSE)
 [![CodeFactor](https://www.codefactor.io/repository/github/jebel-quant/linalg/badge)](https://www.codefactor.io/repository/github/jebel-quant/linalg)
@@ -224,7 +224,7 @@ is everything importable from `cvx.linalg` (plus `cvx.linalg.covariance.ewm_cov`
 - **Deprecations** are announced at least one minor release before removal and
   emit a `DeprecationWarning` in the meantime (currently: the two-argument
   `cholesky(cov, rhs)` form — use `cholesky_solve` — slated for removal in 2.0).
-- **Supported environments:** Python 3.11–3.14, NumPy ≥ 2.0. The optional
+- **Supported environments:** Python 3.12–3.14, NumPy ≥ 2.0. The optional
   `ewm` extra requires Polars ≥ 1.40; the optional `scipy` extra requires
   SciPy ≥ 1.11.
 

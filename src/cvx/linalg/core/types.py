@@ -6,15 +6,15 @@ Defines the NumPy ndarray aliases used across the linalg subpackage and the
 without importing the :mod:`~cvx.linalg.operators` backends.
 """
 
-from typing import Protocol, TypeAlias, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 import numpy.typing as npt
 
-Matrix: TypeAlias = npt.NDArray[np.float64]
+Matrix = npt.NDArray[np.float64]
 """A 2-D float64 NumPy array."""
 
-Vector: TypeAlias = npt.NDArray[np.float64]
+Vector = npt.NDArray[np.float64]
 """A 1-D float64 NumPy array."""
 
 
