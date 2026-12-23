@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import cast
-
 import numpy as np
 import numpy.typing as npt
 
@@ -33,4 +31,4 @@ def eigvals(matrix: Matrix) -> Vector | npt.NDArray[np.complex128]:
     if matrix.shape[0] != matrix.shape[1]:
         raise NonSquareMatrixError(matrix.shape[0], matrix.shape[1])
 
-    return cast("Vector | npt.NDArray[np.complex128]", np.linalg.eigvals(matrix))
+    return np.linalg.eigvals(matrix)
