@@ -52,7 +52,7 @@ def cholesky(cov: Matrix, rhs: Vector | Matrix | None = None) -> Vector | Matrix
         True
     """
     if rhs is None:
-        return cast("Matrix", _cholesky(cov).transpose())
+        return _cholesky(cov).transpose()
     warnings.warn(
         "Passing 'rhs' to cholesky() is deprecated and will be removed in 2.0; use cholesky_solve(cov, rhs) instead.",
         DeprecationWarning,
@@ -117,7 +117,7 @@ def _factored_solver(cov: Matrix) -> Callable[[Vector | Matrix], Vector | Matrix
         _cholesky(cov)  # raises LinAlgError unless cov is positive-definite
     except np.linalg.LinAlgError:
         pass
-    return lambda rhs: cast("Vector | Matrix", np.linalg.solve(cov, rhs))
+    return lambda rhs: np.linalg.solve(cov, rhs)
 
 
 def is_positive_definite(matrix: Matrix) -> bool:
