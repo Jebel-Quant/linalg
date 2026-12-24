@@ -225,7 +225,7 @@ is everything importable from `cvx.linalg` (plus `cvx.linalg.covariance.ewm_cov`
   emit a `DeprecationWarning` in the meantime (currently: the two-argument
   `cholesky(cov, rhs)` form — use `cholesky_solve` — slated for removal in 2.0).
 - **Supported environments:** Python 3.12–3.15, NumPy ≥ 2.0. The optional
-  `ewm` extra requires Polars ≥ 1.40; the optional `scipy` extra requires
+  `ewm` extra requires Polars ≥ 2.0; the optional `scipy` extra requires
   SciPy ≥ 1.11.
 
 Numerical conventions (NaN handling, condition-number warnings, dtype

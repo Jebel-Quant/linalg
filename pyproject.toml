@@ -26,7 +26,7 @@ classifiers = [
 
 [project.optional-dependencies]
 ewm = [
-    "polars>=1.40.0",
+    "polars>=2.0.0",
 ]
 scipy = [
     "scipy>=1.11.0",  # cholesky_solve: triangular solves on the factor; check_and_warn_condition: pocon screen instead of an SVD
@@ -77,7 +77,7 @@ include = [
 dev = [
     "hypothesis>=6.150.0",  # tests/linalg/test_property.py imports it directly (not via importorskip)
     "pandas>=3.0.0",        # test_ewm_cov.py::test_matches_pandas_ewm_cov cross-checks against pandas' ewm
-    "polars>=1.40.0",       # src/cvx/linalg/covariance/ewm_cov.py and its tests
+    "polars>=2.0.0",       # src/cvx/linalg/covariance/ewm_cov.py and its tests
     "marimo>=0.20.0",       # book/marimo/notebooks/*.py; deptry scans MARIMO_FOLDER, so DEP001 without it
     "pytest>=9.0.3",        # injected by every pytest-backed target, but declared so a bare `uv run pytest tests/...` works
     # pytest.ini sets a global `timeout = 60` AND `filterwarnings = error`, and
