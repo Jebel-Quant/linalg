@@ -8,7 +8,7 @@ import numpy as np
 
 from ..core.exceptions import DimensionMismatchError, NotAMatrixError
 from ..core.types import Matrix, Vector
-from ..decomposition.cholesky import _factored_solver
+from ..decomposition.cholesky import factored_solver
 
 
 class AffineProjection:
@@ -85,7 +85,7 @@ class AffineProjection:
         """
         if self._solve_gram is None:
             if np.all(np.isfinite(self._gram)):
-                self._solve_gram = _factored_solver(self._gram)
+                self._solve_gram = factored_solver(self._gram)
             else:
                 gram = self._gram
                 self._solve_gram = lambda rhs: np.linalg.solve(gram, rhs)

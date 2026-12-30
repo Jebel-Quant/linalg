@@ -89,10 +89,10 @@ def cholesky_solve(cov: Matrix, rhs: Vector | Matrix) -> Vector | Matrix:
         >>> cholesky_solve(np.array([[4.0, 0.0], [0.0, 9.0]]), np.array([8.0, 27.0])).tolist()
         [2.0, 3.0]
     """
-    return _factored_solver(cov)(rhs)
+    return factored_solver(cov)(rhs)
 
 
-def _factored_solver(cov: Matrix) -> Callable[[Vector | Matrix], Vector | Matrix]:
+def factored_solver(cov: Matrix) -> Callable[[Vector | Matrix], Vector | Matrix]:
     """Factorise *cov* once and return a function solving ``cov @ x = rhs``.
 
     The returned solver follows :func:`cholesky_solve` -- Cholesky when *cov* is

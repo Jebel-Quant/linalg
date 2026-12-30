@@ -86,7 +86,7 @@ def test_affine_projection_factorises_gram_once(monkeypatch: pytest.MonkeyPatch)
     """The Gram matrix is factorised on the first projection and reused afterwards."""
     module = importlib.import_module("cvx.linalg.kkt.projection")
     calls = 0
-    real = module._factored_solver
+    real = module.factored_solver
 
     def counting(gram: np.ndarray) -> object:
         """Count factorisations, then delegate to the real helper."""
@@ -94,7 +94,7 @@ def test_affine_projection_factorises_gram_once(monkeypatch: pytest.MonkeyPatch)
         calls += 1
         return real(gram)
 
-    monkeypatch.setattr(module, "_factored_solver", counting)
+    monkeypatch.setattr(module, "factored_solver", counting)
     rng = np.random.default_rng(8)
     c = rng.standard_normal((3, 7))
     d = rng.standard_normal(3)
