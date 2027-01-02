@@ -28,9 +28,6 @@ below summarizes it.
 - `pyproject.toml` — project metadata, dependencies, dependency-groups, tool config
 - `README.md` — the public-facing docs (kept in sync with the Makefile help by a hook)
 - `.rhiza/template.yml` — the template pin + `profiles:`/`templates:` selection (owned here, though it lives under `.rhiza/`)
-- `.pre-commit-config.yaml` — excluded from the sync because it runs arbitre instead of
-  actionlint; carry over the template's hook updates by hand
-- `.github/arbitre.yaml` — arbitre's rules, and what is excused in the synced workflows
 - `mkdocs.yml`, `CHANGELOG.md`, `CLAUDE.md`, and any project-specific docs
 - `book/` marimo notebooks and other project content
 
@@ -43,7 +40,7 @@ These are overwritten on the next `make sync`. To change them, open a PR against
 - `.github/` scaffolding — issue/PR/discussion templates, `dependabot.yml`,
   `release.yml`, rulesets, `secret_scanning.yml`, `CONFIG.md`
 - `Makefile` and `.rhiza/make.d/*.mk`, `.rhiza/rhiza.mk` — the make targets
-- `ruff.toml`, `pytest.ini`, `.bandit`,
+- `.pre-commit-config.yaml`, `ruff.toml`, `pytest.ini`, `.bandit`,
   `.editorconfig`, `.python-version`, `cliff.toml`, `.rhiza/semgrep.yml` — tooling config
 - `.claude/commands/rhiza_*.md` — synced Claude commands
 - `.rhiza/**` (except `template.yml`) — `.rhiza-version`, completions, tests,
@@ -59,7 +56,7 @@ the *rhiza CLI tool* release. They are decoupled — do not derive one from the 
 
 All gates run via `make <target>` (never call `.venv/bin/...` directly):
 
-- `make fmt` — pre-commit hooks: ruff format/check, markdownlint, bandit, arbitre
+- `make fmt` — pre-commit hooks: ruff format/check, markdownlint, bandit, actionlint
 - `make typecheck` — `ty` + `mypy --strict` over `src/`
 - `make docs-coverage` — interrogate docstring coverage (100% required)
 - `make deptry` — unused/missing dependency analysis
