@@ -1,8 +1,9 @@
 # Copyright (c) 2025 Jebel Quant Research
 # SPDX-License-Identifier: MIT
 #
-# This file is part of the jebel-quant/rhiza repository
-# (https://github.com/jebel-quant/rhiza).
+# Started as the copy from jebel-quant/rhiza, and owned by this repo since it replaced
+# actionlint with arbitre: it is under `exclude:` in .rhiza/template.yml, so changes to the
+# template's hooks, newer versions included, have to be carried over by hand.
 #
 # Pin node so pre-commit provisions a compatible runtime instead of using the
 # system node. Some npm-based hooks (markdownlint-cli) pull transitive deps that
@@ -66,10 +67,17 @@ repos:
         args: ["--verbose"]
         groups: ["fast"]
 
-  - repo: https://github.com/rhysd/actionlint
-    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+  # arbitre began as a fork of actionlint; it keeps those checks and adds security ones. It publishes
+  # no hook, so this one is local. Its settings are in .github/arbitre.yaml.
+  - repo: local
     hooks:
-      - id: actionlint
+      - id: arbitre
+        name: arbitre
+        language: python
+        additional_dependencies: ["arbitre==3.3.0"]
+        entry: arbitre
+        files: ^\.github/(workflows/.*\.ya?ml|dependabot\.ya?ml|arbitre\.yaml)$
+        pass_filenames: false
         groups: ["lint", "fast"]
 
   - repo: https://github.com/abravalheri/validate-pyproject

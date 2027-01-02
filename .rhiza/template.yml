@@ -10,3 +10,5 @@ templates:
 # paths — where the file lands here, not where it sits in the template.
 exclude:
   - .github/CONFIG.md
+  # Runs arbitre where the template runs actionlint. Drop this line once the template does too.
+  - .pre-commit-config.yaml
